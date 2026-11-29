@@ -16,7 +16,7 @@
     <div class="egad-logo">
       <img class="egad-logo" src="../EGAD_logo.svg"/>
     </div>    <div class="introduction">
-      <p>Please make use of the form to edit the details of the resource you wish to add. The first five fields (up to and including 'Description') are required. The submission will be checked by moderators, and the edits should appear in a few days.</p>
+      <p>Please make use of the form to edit the details of the resource you wish to add. The first five fields (up to and including 'Description') are required. The submission will be checked by EGAD, and the edits should appear in a few days.</p>
     </div>
     <div class="menu" id="menu">
 
@@ -55,6 +55,10 @@
               <input type="radio" id="tool" name="type" value="tool"  required/>
               <label for="tool">Tool</label>
             </div>
+            <div class="resource-type">
+              <input type="radio" id="translation" name="type" value="translation"  required/>
+              <label for="translation">Translation</label>
+            </div>
           </fieldset>
         </div>
         <div class="add-resource-section">
@@ -83,7 +87,7 @@ The [RiC-O converter](https://ica-egad.github.io/RiC-ResourceList/resource-detai
         </div>
         <div class="add-resource-section">
           <fieldset>
-            <legend>Relevant parts of RiC <span class="format-instruction">(ignoring patch versions, i.e. treating n.n.n as n.n)</span></legend>
+            <legend>Relevant parts of RiC</legend>
             <div class="ric-part">
               <input type="checkbox" id="ric-cm" name="relevant_parts_of_ric" value="RiC-CM" />
               <label for="ric-cm">RiC-CM</label>
