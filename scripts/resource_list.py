@@ -63,11 +63,11 @@ _RESOURCE_DETAILS_INTRODUCTION_HTML = """    <div class="introduction">
     </div>"""
 
 _ADD_RESOURCE_INTRODUCTION_HTML = """    <div class="introduction">
-      <p>Please fill in the form with the details of the resource you wish to add. The first five fields (up to and including 'Description') are required. The submission will be checked by moderators, and the new resource should appear in the list in a few days.</p>
+      <p>Please fill in the form with the details of the resource you wish to add. The first five fields (up to and including 'Description') are required. The submission will be checked by EGAD, and the new resource should appear in the list in a few days.</p>
     </div>"""
 
 _EDIT_RESOURCE_INTRODUCTION_HTML = """    <div class="introduction">
-      <p>Please make use of the form to edit the details of the resource you wish to add. The first five fields (up to and including 'Description') are required. The submission will be checked by moderators, and the edits should appear in a few days.</p>
+      <p>Please make use of the form to edit the details of the resource you wish to add. The first five fields (up to and including 'Description') are required. The submission will be checked by EGAD, and the edits should appear in a few days.</p>
     </div>"""
 
 _FAILURE_HTML = """    <div class="failure">
@@ -91,11 +91,12 @@ $components
 
 _filter_menu_components = {
     "article": Template("""        <a href="$articles_path" class="filter-link"><figure><img class="$css_class" src="$icons_path/article.svg" alt="Articles" title="Journal articles discussing RiC" id="filter-articles"/><figcaption>Articles</figcaption></figure></a>"""),  # pylint: disable=line-too-long
-    "tool": Template("""        <a href="$tools_path" class="filter-link"><figure><img class="$css_class" src="$icons_path/tool.svg" alt="Tools" id="filter-tools" title="Software, APIs, libraries, etc, which may be useful when working with RiC"/><figcaption>Tools</figcaption></figure></a>"""),  # pylint: disable=line-too-long
-    "event": Template("""        <a href="$events_path" class="filter-link"><figure><img class="$css_class" src="$icons_path/event.svg" alt="Events" id="filter-events" title="Conferences, workshops, etc, in which RiC is a topic"/><figcaption>Events</figcaption></figure></a>"""),  # pylint: disable=line-too-long
     "thesis": Template("""        <a href="$theses_path" class="filter-link"><figure><img class="$css_class" src="$icons_path/thesis.svg" alt="Theses" id="filter-theses" title="Theses (doctoral, master, ...) which have RiC as their subject (at least partly)"/><figcaption>Theses</figcaption></figure></a>"""),  # pylint: disable=line-too-long
+    "translation": Template("""        <a href="$translations_path" class="filter-link"><figure><img class="$css_class" src="$icons_path/translation.svg" alt="Translations" id="filter-translations" title="Translations of resources published by EGAD"/><figcaption>Translations</figcaption></figure></a>"""),  # pylint: disable=line-too-long
+    "tool": Template("""        <a href="$tools_path" class="filter-link"><figure><img class="$css_class" src="$icons_path/tool.svg" alt="Tools" id="filter-tools" title="Software, APIs, libraries, etc, which may be useful when working with RiC"/><figcaption>Tools</figcaption></figure></a>"""),  # pylint: disable=line-too-long
     "web application": Template("""        <a href="$applications_path" class="filter-link"><figure><img class="$css_class" src="$icons_path/web_application.svg" alt="Applications" id="filter-applications" title="Applications, e.g. on the web, which make use of RiC in their implementation"/><figcaption>Apps</figcaption></figure></a>"""),  # pylint: disable=line-too-long
-    "dataset": Template("""        <a href="$datasets_path" class="filter-link"><figure><img class="$css_class" src="$icons_path/dataset.svg" alt="Datasets" id="filter-datasets" title="Datasets in RDF, OWL, or other formats in which RiC is involved"/><figcaption>Datasets</figcaption></figure></a>""")  # pylint: disable=line-too-long
+    "dataset": Template("""        <a href="$datasets_path" class="filter-link"><figure><img class="$css_class" src="$icons_path/dataset.svg" alt="Datasets" id="filter-datasets" title="Datasets in RDF, OWL, or other formats in which RiC is involved"/><figcaption>Datasets</figcaption></figure></a>"""),  # pylint: disable=line-too-long
+    "event": Template("""        <a href="$events_path" class="filter-link"><figure><img class="$css_class" src="$icons_path/event.svg" alt="Events" id="filter-events" title="Conferences, workshops, etc, in which RiC is a topic"/><figcaption>Events</figcaption></figure></a>""")  # pylint: disable=line-too-long
 }
 
 _resource_list_html_template = Template(
@@ -153,6 +154,10 @@ _add_resource_html_template = Template("""    <div class="add-resource">
               <input type="radio" id="tool" name="type" value="tool" $checked_tool required/>
               <label for="tool">Tool</label>
             </div>
+            <div class="resource-type">
+              <input type="radio" id="translation" name="type" value="translation" $checked_translation required/>
+              <label for="translation">Translation</label>
+            </div>
           </fieldset>
         </div>
         <div class="add-resource-section">
@@ -177,7 +182,7 @@ _add_resource_html_template = Template("""    <div class="add-resource">
         </div>
         <div class="add-resource-section">
           <fieldset>
-            <legend>Relevant parts of RiC <span class="format-instruction">(ignoring patch versions, i.e. treating n.n.n as n.n)</span></legend>
+            <legend>Relevant parts of RiC</legend>
             <div class="ric-part">
               <input type="checkbox" id="ric-cm" name="relevant_parts_of_ric" value="RiC-CM" $checked_ric_cm/>
               <label for="ric-cm">RiC-CM</label>
@@ -245,6 +250,7 @@ _type = {
     "event": "Event",
     "thesis": "Thesis",
     "tool": "Tool",
+    "translation": "Translation",
     "web application": "Application"
 }
 
@@ -254,7 +260,8 @@ _responsible_keys = {
     "Event": "Responsible",
     "Journal article": "Authors",
     "Thesis": "Author",
-    "Tool": "Maintainers"
+    "Tool": "Maintainers",
+    "Translation": "Authors"
 }
 
 _date_keys = {
@@ -263,7 +270,8 @@ _date_keys = {
     "Event": "Takes/took place",
     "Journal article": "Published",
     "Thesis": "Published",
-    "Tool": "Released"
+    "Tool": "Released",
+    "Translation": "Published"
 }
 
 _resource_icons = {
@@ -272,6 +280,7 @@ _resource_icons = {
     "event": "event.svg",
     "thesis": "thesis.svg",
     "tool": "tool.svg",
+    "translation": "translation.svg",
     "web application": "web_application.svg"
 }
 
@@ -292,11 +301,12 @@ _resource_type_filters = {
     "event": "events",
     "thesis": "theses",
     "tool": "tools",
+    "translation": "translations",
     "web application": "applications"
 }
 
 
-class NotALinkException(ValueError):
+class _NotALinkException(ValueError):
     def __init__(self, message: str) -> None:
         super().__init__(message)
 
@@ -468,7 +478,7 @@ def _parse_link(link: str, css_class: str | None = None) -> HTML:
     match = regex_match(r"\[(.+?)\]\((.+?)\)", link)
     if match is None or not _is_link(match.group(2)):
         if not _is_link(link):
-            raise NotALinkException(
+            raise _NotALinkException(
                 f"The following seems not to be a link: {link}")
         link = _to_link(None, link, css_class)
     else:
@@ -506,7 +516,7 @@ def _responsible_with_links(row: Row) -> Generator[HTML, None, None]:
             entity, link = responsible[:-1].split("(", 1)
             try:
                 link = _parse_link(link)
-            except NotALinkException:
+            except _NotALinkException:
                 yield responsible
                 continue
             yield (f"{entity.strip()} <span class=\"responsible-webpage\">"
@@ -526,8 +536,9 @@ def _check_date_format(date: str) -> None:
         except ValueError:
             try:
                 datetime.strptime(date, "%Y")
-            except ValueError:
-                raise ValueError(f"Date not in expected format: {date}")
+            except ValueError as date_error:
+                raise ValueError(f"Date not in expected format: {
+                    date}") from date_error
 
 
 def _dates(row: Row) -> Generator[tuple[HTML, Version | None], None, None]:
@@ -621,10 +632,10 @@ def _related_to(row: Row) -> Generator[HTML, None, None]:
                 f"{resource}")
         try:
             resource_id = int(resource[1:])
-        except ValueError:
+        except ValueError as syntax_error:
             raise ValueError(
                 "The following 'related_to' entry does not have an integer "
-                f"after the '#' character: {resource}")
+                f"after the '#' character: {resource}") from syntax_error
         yield (f"<a href=\"../resource-details/{resource_id}.html\" "
                f"class=\"related-to\">#{resource_id}</a>")
 
@@ -787,6 +798,7 @@ def resource_list(path_to_csv: Path) -> HTML:
                     events_path="filterings/events.html",
                     theses_path="filterings/theses.html",
                     tools_path="filterings/tools.html",
+                    translations_path="filterings/translations.html",
                     icons_path=ICONS_DIRECTORY_NAME,
                     css_class="icon")
                 for template in _filter_menu_components.values())),
@@ -833,6 +845,7 @@ def add_resource(backend_url: URL) -> HTML:
             checked_event="",
             checked_thesis="",
             checked_tool="",
+            checked_translation="",
             responsible_value="",
             publication_date_value="",
             description_value="",
@@ -914,6 +927,8 @@ def filterings(path_to_csv: Path, path_to_filterings: Path) -> None:
                                     filter_type, "thesis"),
                                 tools_path=_filtering_path(
                                     filter_type, "tool"),
+                                translations_path=_filtering_path(
+                                    filter_type, "translation"),
                                 icons_path=f"../{ICONS_DIRECTORY_NAME}",
                                 css_class=_css_class(
                                     filter_type, resource_type))
@@ -990,6 +1005,7 @@ def edits(
                         checked_event=_checked_type(row, "event"),
                         checked_thesis=_checked_type(row, "thesis"),
                         checked_tool=_checked_type(row, "tool"),
+                        checked_translation=_checked_type(row, "translation"),
                         responsible_value=row["responsible"],
                         publication_date_value=row["publication_date"],
                         description_value=row["description"],

@@ -59,6 +59,7 @@ div.menu:after {
 div.menu {
   text-align: center;
   margin-bottom: 1em;
+  white-space: nowrap;
 }
 
 div.menu img {
@@ -67,7 +68,7 @@ div.menu img {
 
 div.menu figure {
   display: inline-block;
-  margin: 0 0 0 1em;
+  margin: 0 0.5em;
 }
 
 div.menu figcaption {
@@ -235,12 +236,12 @@ div.add-resource-section fieldset {
 
 div.add-resource-section fieldset input {
   margin-top: 0em;
+  margin-bottom: 0.6em;
 }
 
 div.add-resource-section fieldset label {
   display: inline;
-  margin-right: 2em;
-  margin-bottom: 1em;
+  margin-right: 0.75em;
 }
 
 div.add-resource-section textarea {
@@ -310,10 +311,26 @@ span.monospace {
   font-family: monospace;
 }
 
+@media only screen and (max-width: 400px) {
+  span.filter-menu a:nth-of-type(4)::before {
+    content: "";
+    display: block;
+    padding-top: 2em;
+  }
+}
+
+@media only screen and (max-width: 600px) and (min-width: 401px) {
+  span.filter-menu a:nth-of-type(5)::before {
+    content: "";
+    display: block;
+    padding-top: 2em;
+  }
+}
+
 @media only screen and (max-width: 800px) {
   body {
-    padding-left: 5px;
-    padding-right: 5px;
+    padding-left: 0.75em;
+    padding-right: 0.75em;
     padding-top: 0px;
   }
 
