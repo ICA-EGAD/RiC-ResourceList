@@ -286,6 +286,7 @@ _resource_icons = {
 
 _languages = {
     "en": "English",
+    "es": "Spanish",
     "fr": "French",
     "ja": "Japanese",
     "ko": "Korean",
