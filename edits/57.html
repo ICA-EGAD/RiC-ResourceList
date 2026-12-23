@@ -26,7 +26,7 @@
       <form action="https://sdtulcmi34dt5isrzeha65v7ja0mxdty.lambda-url.eu-north-1.on.aws/edit" method="post">
         <div class="add-resource-section">
           <label for="title">Title <span class="format-instruction">(can be provided in more than one language, each ending in a language tag such as [en], separated by |)</label>
-          <input type="text" id="title" name="title" value="OpenRiC Workspace" required/>
+          <input type="text" id="title" name="title" value="RelaRiC - OpenRiC application" required/>
         </div>
         <div class="add-resource-section">
           <fieldset>
@@ -67,21 +67,21 @@
         </div>
         <div class="add-resource-section">
           <label for="publication-date">Dates of publication/release/occurrence <span class="format-instruction">(as YYYY, YYYY-MM, or YYYY-MM-DD, optionally followed by [version n.n] or [... edition n.n], and separated by | if more than one date is provided, e.g. 2023-12, or 2024-03 [version 1.0] | 2024-10 [version 2.0], or 2025-08-01 [French edition 1.0] | 2025-09-01 [English edition 1.0])</span></label>
-          <input type="text" id="publication-date" name="publication_date" value="2026-10" required/>
+          <input type="text" id="publication-date" name="publication_date" value="2026-12-21 [version 1.8.0] | 2026-12-15 [version 1.0.0] | 2026-10" required/>
         </div>
         <div class="add-resource-section">
           <label for="description">Description <span class="format-instruction">(simple Markdown syntax can optionally be used, e.g. for links as [text to display](url), and more than one language can be provided, separated by |, each ending with a language tag such as [en])</label>
-          <textarea id="description" name="description" rows="10" required/>OpenRiC Workspace is an archival management application built on Records in Contexts, for archives setting up a new digital environment. Units of description, agents, repositories, places, activities and the institution's vocabularies are RiC entities with persistent IRIs. Every relation is held as an assertion recording who made it and on what evidence, under a hash-chained audit log.
+          <textarea id="description" name="description" rows="10" required/>RelaRiC (formerly OpenRiC Workspace) is an archival management application built on Records in Contexts, for archives setting up a new digital environment. Units of description, agents, repositories, places, activities and the institution's vocabularies are RiC entities with persistent IRIs. Every relation is held as an assertion recording who made it and on what evidence, under a hash-chained audit log.
 
-Archivists describe in ISAD(G), ISAAR(CPF) and ISDIAH screens that label each field with the RiC-O term it is stored and exported as. Description is reviewed and published per value and language. EAD 2002, EAD3 and AtoM CSV can be imported and exported, and digital objects come with image, PDF, audio, video and 3D viewers.
+Archivists describe in ISAD(G), ISAAR(CPF) and ISDIAH screens that label each field with the RiC-O term it is stored and exported as. Description is reviewed and published per value and language. EAD 2002, EAD3 and AtoM CSV can be imported and exported, authority records can be exported as EAC-CPF, and digital objects come with image, PDF, audio, video and 3D viewers.
 
 A public catalogue needs no sign-in. It shows each entity's relationship graph in 2D or 3D, with the same relationships as an accessible list, and offers RiC-O JSON-LD, OAI-PMH and an OpenRiC read API. The demonstration catalogue is tested with authority records, places and finding aids from the Archives nationales de France's open data (Référentiels 2.0), credited on its home page.
 
-It is one implementation of the OpenRiC specification, not the specification itself. </textarea>
+RelaRiC is one implementation of the OpenRiC specification, not the specification itself.</textarea>
         </div>
         <div class="add-resource-section">
           <label for="links">Links <span class="format-instruction">(should be separated by a | symbol, and each either in Markdown format [text to display](url) or a verbatim URL)</span></label>
-          <input type="text" id="links" name="links" value="https://workspace.openric.org/discover | https://openric.org/application/ | https://github.com/openric/workspace"/>
+          <input type="text" id="links" name="links" value="[Demonstration catalogue](https://demo.relaric.com/discover) | [Website](https://www.relaric.com) | [Features](https://openric.org/application/features/) | [Source code](https://github.com/openric/relaric)"/>
         </div>
         <div class="add-resource-section">
           <label for="languages">Languages available in <span class="format-instruction">(should be separated by a | symbol, and short clarifications can be provided in parentheses, e.g. French | English (abstract))</span></label>
@@ -114,7 +114,7 @@ It is one implementation of the OpenRiC specification, not the specification its
         </div>
         <div class="add-resource-section">
           <label for="prospects">Prospects / status</label>
-          <textarea id="prospects" name="prospects" rows="10"/>In development since 19 October 2026; version 1.0.2 released on 15 December 2026. AGPL-3.0</textarea>
+          <textarea id="prospects" name="prospects" rows="10"/>In development since 19 October 2026. Version 1.0.0 was released on 15 December 2026 and version 1.8.0 on 21 December 2026. AGPL-3.0.</textarea>
         </div>
         <div class="add-resource-section">
           <label for="contact">Contacts <span class="format-instruction">(should be separated by a | symbol, can e.g. be an email address)</span></label>
